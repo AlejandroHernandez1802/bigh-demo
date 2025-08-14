@@ -1,0 +1,73 @@
+<main class="crud-component">
+  <div class="crud-component-container">
+      <h2>Empleados</h2>
+      <button (click)="prepareCrate()">Crear empleado</button>
+      <!--<button (click)="load()">Cargar</button>-->
+      <div *ngIf="error() as e" style="color:red">{{ e }}</div>
+
+      <ul>
+        <li *ngFor="let e of empleados()">
+          {{ e.cedula }} — {{ e.nombre }} {{ e.apellido }} — {{ e.telefono }} — {{ e.correo }} <button (click)="prepareUpdate(e)">Actualizar</button> <button (click)="deleteEmployee(e)">Eliminar</button>
+        </li>
+      </ul>
+
+      @if (creating) {
+        <!-- f = la referencia del formulario -->
+        <h2>Formulario creación</h2>
+        <form #f="ngForm" (ngSubmit)="createEmployee(f.value, f)">
+          <label for="cedula">Cédula:</label><br>
+          <input type="text" id="cedula" name="cedula"
+                [(ngModel)]="employee.cedula" required /><br>
+
+          <label for="nombre">Nombre:</label><br>
+          <input type="text" id="nombre" name="nombre"
+                [(ngModel)]="employee.nombre" required /><br>
+
+          <label for="apellido">Apellido:</label><br>
+          <input type="text" id="apellido" name="apellido"
+                [(ngModel)]="employee.apellido" required /><br>
+
+          <label for="telefono">Teléfono:</label><br>
+          <input type="text" id="telefono" name="telefono"
+                [(ngModel)]="employee.telefono" /><br>
+
+          <label for="correo">Correo:</label><br>
+          <input type="email" id="correo" name="correo"
+                [(ngModel)]="employee.correo" email /><br><br>
+
+          <button type="submit" [disabled]="f.invalid || loading">
+            {{ loading ? 'Guardando...' : 'Crear empleado' }}
+          </button>
+        </form>
+      } @else if (updating) {
+        <!-- f = la referencia del formulario -->
+        <h2>Formulario actualización</h2>
+        <form #f="ngForm" (ngSubmit)="updateEmployee(f.value, f)">
+          <label for="cedula">Cédula:</label><br>
+          <input type="text" id="cedula" name="cedula"
+                [(ngModel)]="employee.cedula" required /><br>
+
+          <label for="nombre">Nombre:</label><br>
+          <input type="text" id="nombre" name="nombre"
+                [(ngModel)]="employee.nombre" required /><br>
+
+          <label for="apellido">Apellido:</label><br>
+          <input type="text" id="apellido" name="apellido"
+                [(ngModel)]="employee.apellido" required /><br>
+
+          <label for="telefono">Teléfono:</label><br>
+          <input type="text" id="telefono" name="telefono"
+                [(ngModel)]="employee.telefono" /><br>
+
+          <label for="correo">Correo:</label><br>
+          <input type="email" id="correo" name="correo"
+                [(ngModel)]="employee.correo" email /><br><br>
+
+          <button type="submit" [disabled]="f.invalid || loading">
+            {{ loading ? 'Guardando...' : 'Actualizar' }}
+          </button>
+        </form>
+      }
+
+  </div>
+</main>

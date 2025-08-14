@@ -1,0 +1,113 @@
+.main{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 99.8%;
+    width: 99.8%;
+}
+
+.content{
+    height: 100%;
+}
+
+.app-container{
+    height: 100%;
+}
+
+.header-container{
+    height: 7%;
+    display: flex;
+    flex-direction: column;
+
+    .nav-bar{
+        height: 100%;
+        padding: 5px;
+        background-color: #345E9E;
+        display: flex;
+        justify-content: left;
+        align-items: center;
+
+        .quala-logo{
+            height: 35px;
+        }
+
+        .app-title{
+            color: white;
+            margin-left: 10px;
+            cursor: default;
+            font-size: 1.5rem;
+        }
+    }
+}
+
+.app-content-container{
+    display: flex;
+    gap: 10px;
+    background-color: lightgray;
+    padding: 10px;
+    height: calc(93% - 20px);
+
+    .menu-list{
+        width: 20%;
+        background-color: white;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+
+        .user-name-container{
+            height: 10%;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .list-container{
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+
+            .menu-list-item-container{
+                width: 100%;
+                display: flex;
+                padding-left: 20px;
+                gap: 10px;
+
+                .menu-list-item{
+                    color: #345E9E;
+                    cursor: pointer;
+                    text-wrap: wrap;
+
+                    :hover{
+                        color: lightblue;
+                    }
+                }
+            }
+        }
+    }
+
+    .child-component-wrapper{
+        background-color: white;
+        width: 80%;
+        border-radius: 10px;
+
+        .child-component-container{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px solid red;
+        }
+
+        .child-component-wrapper > * {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            box-sizing: border-box;
+            overflow: auto;         /* scroll dentro del hijo si hay exceso */
+        }
+    }
+}
